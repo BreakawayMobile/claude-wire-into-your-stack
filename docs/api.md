@@ -4,8 +4,6 @@ Base URL: `http://localhost:3000`
 
 All request and response bodies are JSON. Errors come back as `{ "error": "message" }`.
 
-A request with `Content-Type: application/json` whose body is not valid JSON returns `400` with `{ "error": "Invalid JSON body" }` on any endpoint.
-
 ## Health
 
 ### GET /health

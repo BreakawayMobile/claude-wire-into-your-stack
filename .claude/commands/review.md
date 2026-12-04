@@ -19,7 +19,7 @@ Base ref: `$ARGUMENTS` — if that is blank, use `origin/main`.
 ## 2. Check every item
 For each, answer **pass**, **fail**, or **n/a**. On a fail, cite `file:line` and give the one-line fix.
 
-1. **One route file per resource** — new endpoints live in `routes/<resource>.js` exporting an `express.Router()`, mounted in `server.js` under their base path (before the malformed-JSON error handler).
+1. **One route file per resource** — new endpoints live in `routes/<resource>.js` exporting an `express.Router()`, mounted in `server.js` under their base path.
 2. **Data goes through `db/store.js`** — no arrays, maps, counters or other state held in a route file; new store helpers are exported and seeded so `reset()` restores them.
 3. **Validation in the route** — bad or missing input returns `400` before the store is called; ids parsed with `Number(req.params.id)`.
 4. **404 on a missing record** — every lookup by id handles the not-found case.

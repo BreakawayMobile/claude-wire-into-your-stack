@@ -48,7 +48,7 @@ Rules:
 - Always `return res...` in early exits.
 
 ## 3. Mount — `server.js`
-`require` the router next to the others and mount it under its base path, after `app.use(express.json())` and **before** the malformed-JSON error handler:
+`require` the router next to the others and mount it under its base path, after `app.use(express.json())`, alongside the existing routers:
 ```js
 const productsRouter = require('./routes/products');
 app.use('/products', productsRouter);
