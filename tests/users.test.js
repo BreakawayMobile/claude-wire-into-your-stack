@@ -37,3 +37,13 @@ test('PUT /users/:id returns 404 for a missing user', async () => {
   const res = await request(app).put('/users/999').send({ name: 'Nobody' });
   assert.equal(res.status, 404);
 });
+
+test('POST /users with malformed JSON returns a JSON 400', async () => {
+  const res = await request(app)
+    .post('/users')
+    .set('Content-Type', 'application/json')
+    .send('{bad');
+  assert.equal(res.status, 400);
+  assert.match(res.headers['content-type'], /application\/json/);
+  assert.deepEqual(res.body, { error: 'Invalid JSON body' });
+});
