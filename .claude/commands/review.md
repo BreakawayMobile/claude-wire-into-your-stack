@@ -9,7 +9,10 @@ Review the changes on this branch against this project's conventions. Do not edi
 ## 1. Scope the change
 Base ref: `$ARGUMENTS` — if that is blank, use `origin/main`.
 - Run `git log --oneline <base>..HEAD` and `git diff <base>...HEAD --stat`, then read the full diff (`git diff <base>...HEAD`).
-- Also run `git status --short`. If there are uncommitted changes, review those too and say so.
+- Also run `git status --short`. If it lists anything, review those changes too and say so in the verdict:
+  - staged changes: `git diff --cached`
+  - unstaged changes: `git diff`
+  - untracked files (`??`): `git diff` doesn't show these, so Read each one in full.
 - Read any touched file in full where the diff alone doesn't show enough context.
 - Judge only what this diff adds or changes. Problems in untouched code are not fails — mention them under *Nice to have*.
 
